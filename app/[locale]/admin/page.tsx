@@ -1,9 +1,6 @@
-import React from 'react'
 
-const AdminPage = () => {
-  return (
-    <div>AdminPage</div>
-  )
+import { useTranslations } from "next-intl";
+export default function AdminPage() {
+  const t = useTranslations("HomePage");
+  return <h1>AdminPage : {t("title")}</h1>;
 }
-
-export default AdminPage

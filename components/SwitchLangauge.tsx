@@ -1,25 +1,45 @@
 "use client";
-import { generateStaticParams } from "@/util/generateStaticParams";
-import React, { use, useRef } from "react";
 
-const SwitchLangauge = ({ locale }: { locale: string }) => {
-  const lange = useRef("");
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { useLocale } from "next-intl";
+import { generateStaticParams } from "@/util/generateStaticParams";
+
+const localeLabels: Record<string, string> = {
+  en: "🇺🇸 English",
+  kh: "🇰🇭 Khmer",
+  fr: "🇫🇷 Français",
+};
+
+const SwitchLanguage = () => {
+  const router = useRouter();
+  const pathname = usePathname(); // e.g., /en/products/1
+  const searchParams = useSearchParams(); // e.g., ?page=2
+  const currentLocale = useLocale(); // e.g., 'en'
+
+  const locales = generateStaticParams()?.map((p) => p.locale) ?? [];
+
+  const handleChange = (newLocale: string) => {
+    // Remove the current locale prefix from the path
+    const pathWithoutLocale = pathname.replace(`/${currentLocale}`, "") || "/";
+    // Rebuild URL with new locale
+    const query = searchParams.toString();
+    const url = `/${newLocale}${pathWithoutLocale}${query ? `?${query}` : ""}`;
+    router.replace(url);
+  };
+
   return (
     <select
-      id="locale-select"
-      defaultValue={locale}
-      onChange={(e) => {
-        lange.current = e.target.value;
-        window.location.href = `/${lange.current}`;
-      }}
+      value={currentLocale}
+      onChange={(e) => handleChange(e.target.value)}
+      className="px-2 py-1 border rounded"
     >
-      {generateStaticParams()?.map((param) => (
-        <option key={param.locale} value={param.locale}>
-          {param.locale}
+      {locales.map((locale) => (
+        <option key={locale} value={locale}>
+          {localeLabels[locale] ?? locale.toUpperCase()}
         </option>
       ))}
     </select>
   );
 };
 
-export default SwitchLangauge;
+export default SwitchLanguage;

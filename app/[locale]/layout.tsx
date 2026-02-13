@@ -1,16 +1,17 @@
-import {setRequestLocale, getMessages} from 'next-intl/server';
-import {NextIntlClientProvider} from 'next-intl';
-import {hasLocale} from 'next-intl';
-import {notFound} from 'next/navigation';
-import {routing} from '@/i18n/routing';
+import { setRequestLocale, getMessages } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { hasLocale } from "next-intl";
+import { notFound } from "next/navigation";
+import { routing } from "@/i18n/routing";
+import { Providerlangauge } from "@/util/ProviderLangauge";
 
 type Props = {
   children: React.ReactNode;
-  params: Promise<{locale: string}>;
+  params: Promise<{ locale: string }>;
 };
 
-export default async function LocaleLayout({children, params}: Props) {
-  const {locale} = await params;
+export default async function LocaleLayout({ children, params }: Props) {
+  const { locale } = await params;
 
   if (!hasLocale(routing.locales, locale)) {
     notFound();
@@ -20,13 +21,13 @@ export default async function LocaleLayout({children, params}: Props) {
   setRequestLocale(locale);
 
   // 🔥 THIS WAS MISSING
-  const messages = await getMessages({locale});
+  const messages = await getMessages({ locale });
 
   return (
     <html lang={locale}>
       <body>
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <Providerlangauge>{children}</Providerlangauge>
         </NextIntlClientProvider>
       </body>
     </html>

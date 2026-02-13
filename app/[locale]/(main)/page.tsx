@@ -1,19 +1,5 @@
-
-import { setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
-import SwitchLangauge from "@/components/SwitchLangauge";
-import { PropsParams } from "@/interface/PropsParams";
-export default function IndexPage({
-  params,
-}:PropsParams) {
-  setRequestLocale(params.locale);
-
+export default function IndexPage() {
   const t = useTranslations("HomePage");
-
-  return (
-    <h1>
-      {t("title")}
-      <SwitchLangauge locale={params.locale} />
-    </h1>
-  );
+  return <h1>IndexPage : {t("title")}</h1>;
 }
